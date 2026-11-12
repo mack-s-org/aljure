@@ -1,0 +1,57 @@
+{
+  "basis": "research/evidence/head-to-head-v8-phase-b-20261104/run-1",
+  "delta": 0.1,
+  "alpha": 0.05,
+  "repeats_per_task": 1,
+  "difference_sd_used": 0.32403506982070546,
+  "variance_components": {
+    "single_trial_difference_variance": 0.16239669695999429,
+    "single_trial_difference_sd": 0.40298473539328294,
+    "run_to_run_noise_variance": 0.17813392912226608,
+    "repeated_tasks": {
+      "aljure": 10,
+      "prime": 10
+    },
+    "between_context_variance": 0.0
+  },
+  "cost_per_pair_usd": 0.06862,
+  "per_arm_cap_usd": 17.81072,
+  "table": [
+    {
+      "true_difference": 0.0,
+      "power": 0.8,
+      "contexts": 90,
+      "arms": 216,
+      "expected_usd": 7.41,
+      "high_usd": 13.34,
+      "required_ceiling_usd": 31.15
+    },
+    {
+      "true_difference": 0.0,
+      "power": 0.9,
+      "contexts": 114,
+      "arms": 274,
+      "expected_usd": 9.4,
+      "high_usd": 16.92,
+      "required_ceiling_usd": 34.73
+    },
+    {
+      "true_difference": 0.02,
+      "power": 0.8,
+      "contexts": 102,
+      "arms": 244,
+      "expected_usd": 8.37,
+      "high_usd": 15.07,
+      "required_ceiling_usd": 32.88
+    },
+    {
+      "true_difference": 0.02,
+      "power": 0.9,
+      "contexts": 141,
+      "arms": 338,
+      "expected_usd": 11.6,
+      "high_usd": 20.87,
+      "required_ceiling_usd": 38.68
+    }
+  ]
+}

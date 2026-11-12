@@ -1,0 +1,77 @@
+{
+  "run": "research/evidence/head-to-head-v8-phase-b-20261104/run-1",
+  "delta": 0.05,
+  "arms": 118,
+  "primary_all_arms_failures_scored_zero": {
+    "contexts": 49,
+    "estimate": 0.03999629897998915,
+    "cluster_bootstrap": {
+      "ci95": [
+        -0.043549625480043576,
+        0.13775510813380754
+      ],
+      "ci90": [
+        -0.03115979198606961,
+        0.12053620077207129
+      ]
+    },
+    "decision": "inconclusive",
+    "tost_normal": {
+      "n": 49,
+      "mean": 0.03999629897998915,
+      "sd": 0.32403506982070546,
+      "se": 0.04629072426010078,
+      "delta": 0.05,
+      "p_lower": 0.025938438587954304,
+      "p_upper": 0.4144525802814084,
+      "p_tost": 0.4144525802814084,
+      "equivalent": false
+    }
+  },
+  "sensitivity_infrastructure_and_budget_pairs_excluded": {
+    "contexts": 46,
+    "estimate": 0.02887228262170961,
+    "cluster_bootstrap": {
+      "ci95": [
+        -0.048913043465246914,
+        0.11923403533877544
+      ],
+      "ci90": [
+        -0.03804347824785561,
+        0.10495923913043478
+      ]
+    },
+    "decision": "inconclusive",
+    "tost_normal": {
+      "n": 46,
+      "mean": 0.02887228262170961,
+      "sd": 0.29606005454039436,
+      "se": 0.04365167358076128,
+      "delta": 0.05,
+      "p_lower": 0.03539237743888246,
+      "p_upper": 0.3141904359701745,
+      "p_tost": 0.3141904359701745,
+      "equivalent": false
+    },
+    "excluded_tasks": 3
+  },
+  "failure_taxonomy": {
+    "aljure:budget-policy:reservation-refused": 1,
+    "aljure:none": 58,
+    "prime:budget-policy:reservation-refused": 3,
+    "prime:none": 56
+  },
+  "degraded_completed_arms": [
+    66
+  ],
+  "variance_components": {
+    "single_trial_difference_variance": 0.16239669695999429,
+    "single_trial_difference_sd": 0.40298473539328294,
+    "run_to_run_noise_variance": 0.17813392912226608,
+    "repeated_tasks": {
+      "aljure": 10,
+      "prime": 10
+    },
+    "between_context_variance": 0.0
+  }
+}
