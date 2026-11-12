@@ -129,5 +129,18 @@ class Statistics(unittest.TestCase):
         self.assertAlmostEqual(first['required_ceiling_usd'], round(first['high_usd'] + out['per_arm_cap_usd'], 2), places=2)
 
 
+class PilotCampaign(unittest.TestCase):
+    def test_the_p1_pilot_config_admits_four_concurrent_calls_under_its_ceiling(self):
+        from benchmark import headtohead as h, paired
+        spec = h.CAMPAIGNS['v9-pilot-p1']
+        config = json.loads((h.ROOT / spec['config']).read_text())
+        paired.validate_config(config)
+        h.check_reservation_policy(config)
+        self.assertEqual(h.admitted_concurrency(config), 4)
+        self.assertLess(config['usd_per_arm'], spec['max_spend_usd'])
+        self.assertEqual(spec['repeat_fraction'], 1.0)
+        self.assertIn('longbench-pro-dev', h.COST_PRIOR)
+
+
 if __name__ == '__main__':
     unittest.main()

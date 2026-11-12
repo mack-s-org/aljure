@@ -66,8 +66,17 @@ COST_PRIOR = {'synth8': {'aljure': 0.035, 'prime': 0.060}, 'synth32': {'aljure':
               'synth128': {'aljure': 0.120, 'prime': 0.200}, 'pairs32': {'aljure': 0.083, 'prime': 0.095},
               'synth4-indep-heldout': {'aljure': 0.025, 'prime': 0.052}, 'synth8-indep-heldout': {'aljure': 0.025, 'prime': 0.052},
               'synth16-indep-heldout': {'aljure': 0.030, 'prime': 0.060}, 'synth32-indep-heldout': {'aljure': 0.032, 'prime': 0.066},
-              'synth64-indep-heldout': {'aljure': 0.030, 'prime': 0.065}, 'synth128-indep-heldout': {'aljure': 0.020, 'prime': 0.060}}
+              'synth64-indep-heldout': {'aljure': 0.030, 'prime': 0.065}, 'synth128-indep-heldout': {'aljure': 0.020, 'prime': 0.060},
+              # No LongBench Pro run exists: twice the Phase B per-arm means ($0.0167, $0.0519).
+              'longbench-pro-dev': {'aljure': 0.0334, 'prime': 0.1038}}
+# Parity study v9, pilot P1 (research/PARITY_MEMORY_V9_PROTOCOL.md section 7): the ten LongBench Pro development
+# contexts, every task run twice in fresh sessions. Development data; sizes the held-out study on this benchmark.
+V9_PILOT_P1 = [{'name': 'longbench-pro-dev', 'suite': 'var/official/longbench-pro-dev', 'rule': 'one-per-context',
+                'exposure': 'development: LongBench Pro English non-T4 contexts at 8k/16k/32k (exploratory-split-v1, seed 2026110407); never run by any harness'}]
 CAMPAIGNS = {
+    'v9-pilot-p1': {'version': 'parity-v9-pilot-p1', 'seed': 2026111201, 'repeat_fraction': 1.0, 'suites': V9_PILOT_P1,
+                    'protocol': 'research/PARITY_MEMORY_V9_PROTOCOL.md', 'config': 'config/parity-v9-pilot-p1-sonnet.json',
+                    'max_spend_usd': 22.75, 'claim': 'Development pilot for the v9 parity study: instrumentation, variance and cost on LongBench Pro; no held-out or parity claim.'},
     'pilot-1': {'version': 'head-to-head-v8-pilot-1', 'seed': 2026110405, 'repeat_fraction': 0.2, 'suites': PILOT,
                 'protocol': 'research/HEAD_TO_HEAD_V8_PROTOCOL.md', 'config': 'config/head-to-head-v8-sonnet.json',
                 'max_spend_usd': None, 'claim': 'Development pilot on pinned official inputs; descriptive; no held-out or superiority claim.'},
